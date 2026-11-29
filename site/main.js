@@ -9,7 +9,7 @@ const SITE = {
   // is set, the install button reads "Download coming soon".
   github: 'liquidx972-lang/liquidx',
   // X handle, without the @.
-  x: '',
+  x: 'liquidxely',
   // Optional token box under the hero. Leave address empty for no token.
   token: { ticker: '', address: '', chartUrl: '' },
 };

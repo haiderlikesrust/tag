@@ -21,8 +21,7 @@ api/                AI service behind /api/why
 
 The site ships with nothing pointing at an address that doesn't exist yet. Fill these in when you have them:
 
-- **Links:** `github` is set to `liquidx972-lang/liquidx` in the `SITE` block at the top of `site/main.js`, so the install button opens that repo's latest release. Set `x` (handle) and, once approved, `chromeStoreUrl` in the same block; the X link stays hidden until then.
-- **X handle for link previews:** once the X account exists, add the `twitter:site` tag noted in the `<head>` of `site/index.html`.
+- **Links:** `github` is set to `liquidx972-lang/liquidx` in the `SITE` block at the top of `site/main.js`, so the install button opens that repo's latest release. `x` is set to `liquidxely` in the same block, which shows the X links. Set `chromeStoreUrl` there once the store listing is approved.
 - **Token (optional):** set `token.ticker` and `token.address` in the same `SITE` block to show a contract-address box under the hero and a line in the footer. Leave it empty for no token.
 
 ## Preview locally
