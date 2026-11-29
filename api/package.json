@@ -1,8 +1,8 @@
 {
-  "name": "hypertag-api",
+  "name": "liquidx-api",
   "version": "1.0.0",
   "private": true,
-  "description": "Hypertag AI service: explains recent price moves using Hyperliquid data and OpenRouter.",
+  "description": "LiquidX AI service: explains recent price moves using Hyperliquid data and OpenRouter.",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {

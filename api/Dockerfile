@@ -1,7 +1,7 @@
-# Hypertag AI service. Dokploy: build path /api, Dockerfile "Dockerfile",
-# domain hypertag.trade with path /api, container port 4975.
-# Set OPENROUTER_API_KEY (and optionally OPENROUTER_MODEL) in Dokploy's
-# Environment tab. Never commit the key.
+# LiquidX AI service. Dokploy: build path /api, Dockerfile "Dockerfile",
+# the site's domain with path /api, container port 4975.
+# Set OPENROUTER_API_KEY (and optionally OPENROUTER_MODEL and SITE_URL) in
+# Dokploy's Environment tab. Never commit the key.
 FROM node:22-alpine
 WORKDIR /app
 COPY package.json server.mjs ./

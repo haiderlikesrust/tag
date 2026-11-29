@@ -3,38 +3,35 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Hypertag: Long or short any $cashtag on X</title>
-  <meta name="description" content="Hypertag is a Chrome extension that adds Long and Short buttons to every $cashtag on X, powered by Hyperliquid. Live prices, one-tap orders and your positions, right in your feed.">
-  <link rel="canonical" href="https://hypertag.trade/">
-  <meta name="theme-color" content="#000000">
+  <title>LiquidX: Long or short any $cashtag on X</title>
+  <meta name="description" content="LiquidX is a Chrome extension that adds Long and Short buttons to every $cashtag on X and places your orders on Hyperliquid. Live prices, one-tap orders and your positions, right in your feed.">
+  <meta name="theme-color" content="#f7f5f0">
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://hypertag.trade/">
-  <meta property="og:title" content="Hypertag: Trade the timeline">
+  <meta property="og:title" content="LiquidX: Trade the timeline">
   <meta property="og:description" content="Long or short any $cashtag on X with Hyperliquid, without leaving your feed.">
-  <meta property="og:image" content="https://hypertag.trade/assets/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LiquidX: Trade the timeline">
+  <meta name="twitter:description" content="Long or short any $cashtag on X with Hyperliquid, without leaving your feed.">
+  <link rel="canonical" href="https://liquidx.fast/">
+  <meta property="og:url" content="https://liquidx.fast/">
+  <meta property="og:image" content="https://liquidx.fast/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@hyper_tag">
-  <meta name="twitter:title" content="Hypertag: Trade the timeline">
-  <meta name="twitter:description" content="Long or short any $cashtag on X with Hyperliquid, without leaving your feed.">
-  <meta name="twitter:image" content="https://hypertag.trade/assets/og.jpg">
-  <link rel="stylesheet" href="/styles.css?v=6">
-  <script src="/main.js?v=6" defer></script>
+  <meta name="twitter:image" content="https://liquidx.fast/assets/og.jpg">
+  <!-- Once the X account exists, add: <meta name="twitter:site" content="@YOUR_HANDLE"> -->
+  <link rel="stylesheet" href="/styles.css?v=1">
+  <script src="/main.js?v=1" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="alert-bar" role="alert" data-alert>
-    <span><strong>NEW:</strong> Our new X account is live: <a href="https://x.com/hyper_tag" target="_blank" rel="noopener">@hyper_tag</a>. Follow us there. The old @hypertagtrade was suspended, and any other account claiming to be Hypertag is not us.</span>
-  </div>
 
   <header class="nav" id="nav">
     <div class="nav-pill">
-      <a class="brand" href="#top" aria-label="Hypertag home">
-        <img src="/assets/logo.png" width="30" height="30" alt="">
-        <span>Hypertag</span>
+      <a class="brand" href="#top" aria-label="LiquidX home">
+        <img class="brand-mark" src="/assets/logo.svg" width="32" height="32" alt="">
+        <img class="wordmark" src="/assets/wordmark.svg" width="66" height="20" alt="">
       </a>
       <nav class="nav-links" aria-label="Sections">
         <span class="nav-blob" aria-hidden="true"></span>
@@ -44,75 +41,79 @@
         <a href="#faq">FAQ</a>
         <a href="#install">Install</a>
       </nav>
-      <a class="btn btn-mint btn-sm nav-cta" data-cta href="#install">Add to Chrome</a>
+      <a class="btn btn-primary btn-sm nav-cta" data-cta href="#install">Add to Chrome</a>
     </div>
   </header>
 
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>Trade the <span class="mint">timeline.</span></h1>
-          <p class="lead">Hypertag puts <strong>Long</strong> and <strong>Short</strong> under every $cashtag on X. Live prices, one-tap orders and your open positions, right in your feed.</p>
-          <div class="cta-row">
-            <a class="btn btn-mint btn-lg" data-cta href="#install">
-              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Add to Chrome, it's free
-            </a>
-            <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
-          </div>
-          <ul class="trust">
-            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Can't withdraw your funds</li>
-            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No gas to connect</li>
-            <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No extra fees</li>
-          </ul>
-          <div class="ca" aria-label="Official $HYPERTAG contract address">
-            <span class="ca-label">$HYPERTAG CA</span>
-            <code class="ca-addr">8WmbpB3Y8ZkGBGtXZX8q7GYHbv8Ac87ARCfgkW3Xpump</code>
-            <span class="ca-actions">
-              <button type="button" class="copy-btn" data-copy="8WmbpB3Y8ZkGBGtXZX8q7GYHbv8Ac87ARCfgkW3Xpump">Copy</button>
-              <a class="ca-chart" href="https://dexscreener.com/solana/8WmbpB3Y8ZkGBGtXZX8q7GYHbv8Ac87ARCfgkW3Xpump" target="_blank" rel="noopener">Chart</a>
-            </span>
+      <div class="wrap hero-inner">
+        <h1>Trade the <em>timeline.</em></h1>
+        <p class="lead">LiquidX puts <strong>Long</strong> and <strong>Short</strong> under every $cashtag on X. Live prices, one-tap orders and your open positions, right in your feed.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary btn-lg" data-cta href="#install">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Add to Chrome, it's free
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#how">See how it works</a>
+        </div>
+        <ul class="trust">
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Can't withdraw your funds</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No gas to connect</li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>No extra fees</li>
+        </ul>
+        <!-- Token box: hidden until a token is set in SITE.token at the top of main.js. -->
+        <div class="token" data-token hidden>
+          <span class="token-label" data-token-label></span>
+          <code class="token-addr" data-token-addr></code>
+          <span class="token-actions">
+            <button type="button" class="copy-btn" data-token-copy>Copy</button>
+            <a class="token-chart" data-token-chart target="_blank" rel="noopener" hidden>Chart</a>
+          </span>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="stage">
+          <div class="demo" role="img" aria-label="Example, not a real post: a post on X mentioning $HYPE shows a live price chip with Long and Short buttons. Tapping Long opens a trade sheet and the order fills.">
+            <article class="post">
+              <div class="post-head">
+                <span class="avatar" aria-hidden="true"></span>
+                <div class="who"><b>Cupseyy</b> <span>@Cupseyy · 2m</span></div>
+              </div>
+              <p class="post-text"><span class="tag">$HYPE</span> just broke the range on volume. Not fading this one.</p>
+              <div class="chip" id="demo-chip">
+                <span class="chip-coin"><b>$HYPE</b> <span class="num" data-px>$46.81</span> <span class="up num">+6.31%</span>
+                  <span class="chip-pos num" data-pos hidden>Long +$0.00</span></span>
+                <span class="pill pill-long" data-long>Long</span>
+                <span class="pill pill-short">Short</span>
+              </div>
+              <div class="post-actions">
+                <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 11.5a7.5 7 0 0 1 7.5-7h1a7.5 7 0 0 1 0 15H9l-4 3v-4.3A7 7 0 0 1 4 11.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>48</span>
+                <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 7h10l-2.5-2.5M17 17H7l2.5 2.5M4 14V9a2 2 0 0 1 2-2M20 10v5a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>212</span>
+                <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>1.4K</span>
+                <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>88K</span>
+              </div>
+            </article>
+
+            <div class="sheet" id="demo-sheet" aria-hidden="true">
+              <div class="sheet-head"><span class="x">×</span><b>Trade</b></div>
+              <div class="sheet-tabs"><span class="on">Market</span><span>Limit</span></div>
+              <div class="sheet-body">
+                <div class="sheet-mkt"><b>HYPE-USD <span class="tag-s">PERP</span></b><b class="num" data-px>$46.81</b></div>
+                <div class="seg"><span class="on">Long</span><span>Short</span></div>
+                <div class="field"><small>Size</small><span class="num">250</span><em>USD</em></div>
+                <div class="lev"><span>Leverage</span><b>5x</b></div>
+                <div class="track"><i></i></div>
+                <div class="submit" data-submit><span>Long HYPE</span><i class="spin"></i></div>
+              </div>
+            </div>
+
+            <div class="toast" id="demo-toast">Bought 5.34 HYPE at $46.82</div>
           </div>
         </div>
-
-        <div class="demo" role="img" aria-label="Preview: a post on X mentioning $HYPE shows a live price chip with Long and Short buttons. Tapping Long opens a trade sheet and the order fills.">
-          <article class="post">
-            <div class="post-head">
-              <span class="avatar" aria-hidden="true"></span>
-              <div class="who"><b>Mona</b> <span>@monatrades · 2m</span></div>
-            </div>
-            <p class="post-text"><span class="tag">$HYPE</span> just broke the range on volume. Not fading this one.</p>
-            <div class="chip" id="demo-chip">
-              <span class="chip-coin"><b>$HYPE</b> <span class="num" data-px>$46.81</span> <span class="up num">+6.31%</span>
-                <span class="chip-pos num" data-pos hidden>Long +$0.00</span></span>
-              <span class="pill pill-long" data-long>Long</span>
-              <span class="pill pill-short">Short</span>
-            </div>
-            <div class="post-actions">
-              <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M4 11.5a7.5 7 0 0 1 7.5-7h1a7.5 7 0 0 1 0 15H9l-4 3v-4.3A7 7 0 0 1 4 11.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>48</span>
-              <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 7h10l-2.5-2.5M17 17H7l2.5 2.5M4 14V9a2 2 0 0 1 2-2M20 10v5a2 2 0 0 1-2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>212</span>
-              <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>1.4K</span>
-              <span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>88K</span>
-            </div>
-          </article>
-
-          <div class="sheet" id="demo-sheet" aria-hidden="true">
-            <div class="sheet-head"><span class="x">×</span><b>Trade</b></div>
-            <div class="sheet-tabs"><span class="on">Market</span><span>Limit</span></div>
-            <div class="sheet-body">
-              <div class="sheet-mkt"><b>HYPE-USD <span class="tag-s">PERP</span></b><b class="num" data-px>$46.81</b></div>
-              <div class="seg"><span class="on">Long</span><span>Short</span></div>
-              <div class="field"><small>Size</small><span class="num">250</span><em>USD</em></div>
-              <div class="lev"><span>Leverage</span><b>5x</b></div>
-              <div class="track"><i></i></div>
-              <div class="submit" data-submit><span>Long HYPE</span><i class="spin"></i></div>
-            </div>
-          </div>
-
-          <div class="toast" id="demo-toast">Bought 5.34 HYPE at $46.82</div>
-        </div>
+        <p class="stage-note">Example for illustration. Not a real post from @Cupseyy.</p>
       </div>
     </section>
 
@@ -134,7 +135,7 @@
         <ol class="steps">
           <li class="step reveal">
             <span class="step-n">01</span>
-            <h3>Add Hypertag to Chrome</h3>
+            <h3>Add LiquidX to Chrome</h3>
             <p>Open x.com. Every $cashtag listed on Hyperliquid now shows a live price with Long and Short buttons.</p>
           </li>
           <li class="step reveal">
@@ -212,7 +213,7 @@
           <div class="card reveal">
             <h3>Zero tab-switching</h3>
             <p>No hunting for the ticker or re-typing the coin on another site. The market comes from the post you're reading.</p>
-            <div class="flow" aria-hidden="true"><span>Post</span><i></i><span>Tap</span><i></i><span class="mint">Filled</span></div>
+            <div class="flow" aria-hidden="true"><span>Post</span><i></i><span>Tap</span><i></i><span class="done">Filled</span></div>
           </div>
         </div>
       </div>
@@ -225,16 +226,16 @@
           <p class="kicker">Security</p>
           <h2>Built so it can't touch your funds.</h2>
           <ul class="sec-list">
-            <li class="reveal"><h3>Trading-only key</h3><p>Hypertag uses a Hyperliquid API wallet. It can open and close positions. Hyperliquid itself blocks it from withdrawing or transferring anything.</p></li>
+            <li class="reveal"><h3>Trading-only key</h3><p>LiquidX uses a Hyperliquid API wallet. It can open and close positions. Hyperliquid itself blocks it from withdrawing or transferring anything.</p></li>
             <li class="reveal"><h3>Your key never touches x.com</h3><p>The key is created and stored inside the extension, and every order is signed there. The X page never sees it.</p></li>
             <li class="reveal"><h3>Revoke anytime</h3><p>Disconnect in one click, or remove the key from your Hyperliquid account settings whenever you like.</p></li>
             <li class="reveal"><h3>Verified signing</h3><p>Order signing is tested byte-for-byte against Hyperliquid's official SDK.</p></li>
           </ul>
         </div>
-        <div class="perm reveal" aria-label="What the Hypertag API wallet can and can't do">
+        <div class="perm reveal" aria-label="What the LiquidX API wallet can and can't do">
           <div class="perm-head">
-            <img src="/assets/logo.png" width="44" height="44" alt="">
-            <div><b>Hypertag API wallet</b><small>Approved on Hyperliquid</small></div>
+            <img src="/assets/logo.svg" width="44" height="44" alt="">
+            <div><b>LiquidX API wallet</b><small>Approved on Hyperliquid</small></div>
           </div>
           <ul>
             <li><span>Open positions</span><i class="ok">Allowed</i></li>
@@ -254,20 +255,20 @@
         <h2>Questions, answered.</h2>
         <div class="faq">
           <details>
-            <summary>Is Hypertag made by X or Hyperliquid?</summary>
-            <p>No. Hypertag is an independent tool. It works on x.com and talks to Hyperliquid's public API, but it isn't affiliated with or endorsed by either.</p>
+            <summary>Is LiquidX made by X or Hyperliquid?</summary>
+            <p>No. LiquidX is an independent tool. It works on x.com and talks to Hyperliquid's public API, but it isn't affiliated with or endorsed by either.</p>
           </details>
           <details>
-            <summary>Can Hypertag move or withdraw my money?</summary>
-            <p>No. It only holds a Hyperliquid API wallet, which can place and close orders but can't withdraw or transfer. That limit is enforced by Hyperliquid, not just by Hypertag.</p>
+            <summary>Can LiquidX move or withdraw my money?</summary>
+            <p>No. It only holds a Hyperliquid API wallet, which can place and close orders but can't withdraw or transfer. That limit is enforced by Hyperliquid, not just by LiquidX.</p>
           </details>
           <details>
             <summary>Is it open source?</summary>
-            <p>Yes. The full extension source is on <a href="https://github.com/hypertagcoin/hypertag" rel="noopener">GitHub</a> under the MIT license, including the order-signing code and its tests against Hyperliquid's official SDK.</p>
+            <p>Yes. The full extension source is on <a data-gh>GitHub</a> under the MIT license, including the order-signing code and its tests against Hyperliquid's official SDK.</p>
           </details>
           <details>
             <summary>What does it cost?</summary>
-            <p>Nothing. Hypertag adds no fees of its own. You pay Hyperliquid's normal trading fees, exactly as you would on their site.</p>
+            <p>Nothing. LiquidX adds no fees of its own. You pay Hyperliquid's normal trading fees, exactly as you would on their site.</p>
           </details>
           <details>
             <summary>Which wallets can I connect?</summary>
@@ -291,42 +292,45 @@
 
     <!-- Install -->
     <section class="final" id="install">
-      <div class="wrap final-inner reveal">
-        <img class="final-logo" src="/assets/logo.png" width="96" height="96" alt="">
-        <h2>Your timeline, now tradable.</h2>
-        <p class="final-sub">Free and open source. Installs in about a minute.</p>
-        <div class="cta-row cta-center">
-          <a class="btn btn-mint btn-lg" data-download href="https://github.com/hypertagcoin/hypertag/releases/latest" target="_blank" rel="noopener">
-            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span>Download from GitHub</span>
-          </a>
-          <a class="btn btn-ghost btn-lg" href="https://github.com/hypertagcoin/hypertag" target="_blank" rel="noopener">View source</a>
-        </div>
+      <div class="wrap">
+        <div class="final-panel reveal">
+          <img class="final-logo" src="/assets/logo.svg" width="80" height="80" alt="">
+          <h2>Your timeline, now tradable.</h2>
+          <p class="final-sub">Free and open source. Installs in about a minute.</p>
+          <!-- The download button stays "coming soon" until SITE.github or SITE.chromeStoreUrl is set in main.js. -->
+          <div class="cta-row cta-center">
+            <a class="btn btn-primary btn-lg is-off" data-download aria-disabled="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span>Download coming soon</span>
+            </a>
+            <a class="btn btn-ghost btn-lg" data-gh hidden>View source</a>
+          </div>
 
-        <ol class="install-steps" data-manual>
-          <li>
-            <span class="step-n">01</span>
-            <h3>Download</h3>
-            <p>Get <code>hypertag-x.y.z.zip</code> from the <a href="https://github.com/hypertagcoin/hypertag/releases/latest" target="_blank" rel="noopener">latest release</a> and unzip it into a folder you'll keep.</p>
-          </li>
-          <li>
-            <span class="step-n">02</span>
-            <h3>Open extensions</h3>
-            <p>Paste <code>chrome://extensions</code> <button type="button" class="copy-btn" data-copy="chrome://extensions">Copy</button> into the address bar and turn on <strong>Developer mode</strong> (top right).</p>
-          </li>
-          <li>
-            <span class="step-n">03</span>
-            <h3>Load unpacked</h3>
-            <p>Click <strong>Load unpacked</strong> and choose the unzipped folder, the one that contains <code>manifest.json</code>.</p>
-          </li>
-          <li>
-            <span class="step-n">04</span>
-            <h3>Refresh X</h3>
-            <p>Reload x.com. Long and Short appear under every $cashtag. Click <strong>Connect</strong> in the sidebar card to link Hyperliquid.</p>
-          </li>
-        </ol>
-        <p class="follow">Follow <a href="https://x.com/hyper_tag" target="_blank" rel="noopener">@hyper_tag</a> on X for updates.</p>
-        <p class="store-note" data-manual>The Chrome Web Store listing is in review. To update a manual install, download the new release, replace the folder and click ↻ on Hypertag in <code>chrome://extensions</code>.</p>
+          <ol class="install-steps" data-manual>
+            <li>
+              <span class="step-n">01</span>
+              <h3>Download</h3>
+              <p>Get <code>liquidx-x.y.z.zip</code> from the <a data-gh="/releases/latest">latest release</a> and unzip it into a folder you'll keep.</p>
+            </li>
+            <li>
+              <span class="step-n">02</span>
+              <h3>Open extensions</h3>
+              <p>Paste <code>chrome://extensions</code> <button type="button" class="copy-btn" data-copy="chrome://extensions">Copy</button> into the address bar and turn on <strong>Developer mode</strong> (top right).</p>
+            </li>
+            <li>
+              <span class="step-n">03</span>
+              <h3>Load unpacked</h3>
+              <p>Click <strong>Load unpacked</strong> and choose the unzipped folder, the one that contains <code>manifest.json</code>.</p>
+            </li>
+            <li>
+              <span class="step-n">04</span>
+              <h3>Refresh X</h3>
+              <p>Reload x.com. Long and Short appear under every $cashtag. Click <strong>Connect</strong> in the sidebar card to link Hyperliquid.</p>
+            </li>
+          </ol>
+          <p class="follow" data-x-wrap hidden>Follow <a data-x target="_blank" rel="noopener"></a> on X for updates.</p>
+          <p class="store-note" data-manual>To update a manual install, download the new release, replace the folder and click ↻ on LiquidX in <code>chrome://extensions</code>.</p>
+        </div>
       </div>
     </section>
   </main>
@@ -334,15 +338,15 @@
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="footer-brand">
-        <img src="/assets/logo.png" width="28" height="28" alt="">
-        <b>Hypertag</b>
+        <img class="brand-mark" src="/assets/logo.svg" width="26" height="26" alt="">
+        <img class="wordmark" src="/assets/wordmark.svg" width="56" height="17" alt="LiquidX">
         <a href="/privacy">Privacy</a>
-        <a href="https://github.com/hypertagcoin/hypertag" rel="noopener">GitHub</a>
-        <a href="https://x.com/hyper_tag" rel="noopener">@hyper_tag</a>
+        <a data-gh hidden>GitHub</a>
+        <a data-x target="_blank" rel="noopener" hidden></a>
       </div>
-      <p class="legal">Hypertag is an independent tool and is not affiliated with, endorsed by or sponsored by X Corp. or Hyperliquid. Trading perpetual futures with leverage is high risk and can result in losing more than you expect. Nothing on this site is financial advice.</p>
-      <p class="legal footer-ca">Official $HYPERTAG contract (Solana): <code>8WmbpB3Y8ZkGBGtXZX8q7GYHbv8Ac87ARCfgkW3Xpump</code>. This is the only official address; anything else is not us.</p>
-      <p class="copy">© <span data-year>2026</span> Hypertag</p>
+      <p class="legal">LiquidX is an independent tool and is not affiliated with, endorsed by or sponsored by X Corp. or Hyperliquid. Trading perpetual futures with leverage is high risk and can result in losing more than you expect. Nothing on this site is financial advice. The post shown in the demo at the top of this page is an illustration, not a real post: it was not written by @Cupseyy, who is not affiliated with LiquidX and has not endorsed it.</p>
+      <p class="copy">© <span data-year>2026</span> LiquidX</p>
+      <p class="legal footer-token" data-token-legal hidden></p>
     </div>
   </footer>
 </body>

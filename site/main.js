@@ -1,31 +1,74 @@
-// hypertag.trade — CTA wiring, nav state, scroll reveals and the hero demo loop.
+// LiquidX site — brand links, nav state, scroll reveals and the hero demo loop.
 
-// Paste the Chrome Web Store listing URL here once the extension is approved.
-// Until then, "Add to Chrome" buttons scroll to the manual install steps.
-const CHROME_STORE_URL = '';
+// Everything that points outside the site lives here. Anything left empty
+// stays hidden on the page, so the site never shows a dead or wrong link.
+const SITE = {
+  // Chrome Web Store listing URL, once the extension is approved there.
+  chromeStoreUrl: '',
+  // GitHub repo of the extension as "owner/repo". Until this or the store URL
+  // is set, the install button reads "Download coming soon".
+  github: '',
+  // X handle, without the @.
+  x: '',
+  // Optional token box under the hero. Leave address empty for no token.
+  token: { ticker: '', address: '', chartUrl: '' },
+};
 
 document.documentElement.classList.add('js');
 
-const alertBar = document.querySelector('[data-alert]');
-if (alertBar) {
-  const syncAlert = () => document.documentElement.style.setProperty('--alert-h', `${alertBar.offsetHeight}px`);
-  syncAlert();
-  addEventListener('resize', syncAlert);
+const external = (a, href) => {
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.hidden = false;
+};
+
+// GitHub links: data-gh holds the path inside the repo ("" = the repo itself).
+if (SITE.github) {
+  for (const a of document.querySelectorAll('[data-gh]')) external(a, `https://github.com/${SITE.github}${a.dataset.gh}`);
 }
 
-const ctas = document.querySelectorAll('[data-cta]');
-if (CHROME_STORE_URL) {
-  for (const a of [...ctas, ...document.querySelectorAll('[data-download]')]) {
-    a.href = CHROME_STORE_URL;
-    a.target = '_blank';
-    a.rel = 'noopener';
+if (SITE.x) {
+  for (const a of document.querySelectorAll('[data-x]')) {
+    a.textContent = `@${SITE.x}`;
+    external(a, `https://x.com/${SITE.x}`);
   }
-  const label = document.querySelector('[data-download] span');
-  if (label) label.textContent = 'Add to Chrome';
+  document.querySelectorAll('[data-x-wrap]').forEach((el) => (el.hidden = false));
+}
+
+// Install button: the store listing wins, then GitHub releases, else "coming soon".
+const download = document.querySelector('[data-download]');
+const installUrl = SITE.chromeStoreUrl || (SITE.github && `https://github.com/${SITE.github}/releases/latest`);
+if (download && installUrl) {
+  external(download, installUrl);
+  download.classList.remove('is-off');
+  download.removeAttribute('aria-disabled');
+  download.querySelector('span').textContent = SITE.chromeStoreUrl ? 'Add to Chrome' : 'Download from GitHub';
+}
+if (SITE.chromeStoreUrl) {
+  for (const a of document.querySelectorAll('[data-cta]')) external(a, SITE.chromeStoreUrl);
   document.querySelectorAll('[data-manual]').forEach((el) => (el.hidden = true));
 }
 
-for (const btn of document.querySelectorAll('[data-copy]')) {
+const { ticker, address, chartUrl } = SITE.token;
+const tokenBox = document.querySelector('[data-token]');
+if (tokenBox && ticker && address) {
+  tokenBox.querySelector('[data-token-label]').textContent = `$${ticker} contract`;
+  tokenBox.querySelector('[data-token-addr]').textContent = address;
+  tokenBox.querySelector('[data-token-copy]').dataset.copy = address;
+  tokenBox.setAttribute('aria-label', `Official $${ticker} contract address`);
+  if (chartUrl) external(tokenBox.querySelector('[data-token-chart]'), chartUrl);
+  tokenBox.hidden = false;
+}
+const tokenLegal = document.querySelector('[data-token-legal]');
+if (tokenLegal && ticker && address) {
+  const code = document.createElement('code');
+  code.textContent = address;
+  tokenLegal.append(`Official $${ticker} contract: `, code, '. This is the only official address.');
+  tokenLegal.hidden = false;
+}
+
+for (const btn of document.querySelectorAll('.copy-btn')) {
   btn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(btn.dataset.copy);
@@ -40,13 +83,13 @@ for (const btn of document.querySelectorAll('[data-copy]')) {
 const year = document.querySelector('[data-year]');
 if (year) year.textContent = String(new Date().getFullYear());
 
-// Nav gets a hairline once the page scrolls.
+// The nav pill tightens a little once the page scrolls.
 const nav = document.getElementById('nav');
 const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
 addEventListener('scroll', onScroll, { passive: true });
 onScroll();
 
-// Liquid highlight: follows the hovered link, otherwise the section in view.
+// Soft highlight: follows the hovered link, otherwise the section in view.
 const links = [...document.querySelectorAll('.nav-links a')];
 const blob = document.querySelector('.nav-blob');
 let activeLink = null;
@@ -71,7 +114,8 @@ for (const a of links) {
 }
 document.querySelector('.nav-links').addEventListener('mouseleave', () => moveBlob(activeLink));
 if ('IntersectionObserver' in window) {
-  const byId = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  // On /privacy the links are "/#how" etc., so take the id from the hash.
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
   const spy = new IntersectionObserver((entries) => {
     for (const e of entries) if (e.isIntersecting) setActive(byId.get(e.target.id) || null);
   }, { rootMargin: '-45% 0px -50% 0px' });

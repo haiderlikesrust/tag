@@ -1,4 +1,4 @@
-# hypertag.trade static site: nginx as a non-root user on port 4973.
+# LiquidX static site: nginx as a non-root user on port 4973.
 # Dokploy: Build Type "Dockerfile", build path /site (Dockerfile "Dockerfile",
 # context left empty), and set the domain's container port to 4973.
 FROM nginxinc/nginx-unprivileged:stable-alpine

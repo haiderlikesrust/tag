@@ -1,18 +1,30 @@
-# hypertag.trade
+# LiquidX
 
-Landing page and privacy policy for **Hypertag**. The extension itself is open source at [hypertagcoin/hypertag](https://github.com/hypertagcoin/hypertag).
+Landing page, privacy policy and AI service for **LiquidX**, a Chrome extension that adds Long and Short buttons to every $cashtag on X and places the orders on Hyperliquid.
+
+LiquidX is an independent tool. It is not affiliated with, endorsed by or sponsored by X Corp. or Hyperliquid.
 
 ## Layout
 
 ```
 site/index.html     landing page
 site/privacy.html   privacy policy (served at /privacy)
-site/styles.css     styles
-site/main.js        install-button links, nav highlight, hero demo
-site/assets/        logo and social share image
+site/styles.css     styles (soft minimalist: warm paper, one sage accent)
+site/main.js        brand links, nav highlight, hero demo
+site/assets/        logo.svg, hero background (stage.jpg), share image (og.jpg)
 site/Dockerfile     nginx (non-root) serving the site on port 4973
 site/nginx.conf     security headers, clean URLs, /healthz
+api/                AI service behind /api/why
 ```
+
+## Before you launch
+
+The site ships with nothing pointing at an address that doesn't exist yet. Fill these in when you have them:
+
+- **Links:** set `github` (`owner/repo` of the extension), `x` (handle) and, once approved, `chromeStoreUrl` in the `SITE` block at the top of `site/main.js`. Until `github` or `chromeStoreUrl` is set, the install button reads "Download coming soon" and the GitHub and X links stay hidden.
+- **X handle for link previews:** once the X account exists, add the `twitter:site` tag noted in the `<head>` of `site/index.html`.
+- **Demo profile picture:** save it as `site/assets/avatar.png`. Until then the demo post shows a plain gradient circle.
+- **Token (optional):** set `token.ticker` and `token.address` in the same `SITE` block to show a contract-address box under the hero and a line in the footer. Leave it empty for no token.
 
 ## Preview locally
 
@@ -24,12 +36,9 @@ Then open http://localhost:4973 (use http://localhost:4973/privacy.html locally;
 
 ## Deploy
 
-Dokploy builds `site/Dockerfile` on every push to `main` that changes `site/**`, and serves it on hypertag.trade, container port 4973, with HTTPS from Let's Encrypt.
+Dokploy builds `site/Dockerfile` on every push to `main` that changes `site/**`, and serves it on liquidx.fast, container port 4973, with HTTPS from Let's Encrypt.
 
-## To do
-
-- **Chrome Web Store link:** once the listing is approved, paste its URL into `CHROME_STORE_URL` at the top of `site/main.js`. Until then, the "Add to Chrome" buttons open the install guide on GitHub.
-- **Share image:** add your 1200×630 image as `site/assets/og.jpg`. The page's link-preview tags already point to it.
+When you change `styles.css` or `main.js`, bump the `?v=` number on their tags in both HTML files.
 
 ## AI service (`api/`)
 
@@ -45,13 +54,14 @@ Dokploy builds `site/Dockerfile` on every push to `main` that changes `site/**`,
 Create a second application in the same project:
 
 - **Build path:** `/api`, Dockerfile `Dockerfile`, watch path `api/**`
-- **Domain:** `hypertag.trade`, path `/api` (leave Strip Path off), container port `4975`, HTTPS on
+- **Domain:** `liquidx.fast`, path `/api` (leave Strip Path off), container port `4975`, HTTPS on
 - **Environment:**
   - `OPENROUTER_API_KEY`: required; set it only in Dokploy, never commit it
   - `OPENROUTER_MODEL`: optional, defaults to `anthropic/claude-haiku-5.5`
+  - `SITE_URL`: optional, the site's URL, `https://liquidx.fast`; sent to OpenRouter to identify the app
   - `DAILY_MODEL_CALLS`, `PER_IP_PER_MIN`, `PER_IP_PER_DAY`: optional limits
 
-Check it at https://hypertag.trade/api/health. `"configured": true` means the key is set.
+Check it at https://liquidx.fast/api/health. `"configured": true` means the key is set.
 
 ### Run locally
 
