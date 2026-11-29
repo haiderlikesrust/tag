@@ -11,7 +11,7 @@ site/index.html     landing page
 site/privacy.html   privacy policy (served at /privacy)
 site/styles.css     styles (soft minimalist: warm paper, one sage accent)
 site/main.js        brand links, nav highlight, hero demo
-site/assets/        logo.svg, hero background (stage.jpg), share image (og.jpg)
+site/assets/        logo.svg, wordmark.svg, hero background (stage.jpg), share image (og.jpg), demo avatar
 site/Dockerfile     nginx (non-root) serving the site on port 4973
 site/nginx.conf     security headers, clean URLs, /healthz
 api/                AI service behind /api/why
@@ -21,9 +21,8 @@ api/                AI service behind /api/why
 
 The site ships with nothing pointing at an address that doesn't exist yet. Fill these in when you have them:
 
-- **Links:** set `github` (`owner/repo` of the extension), `x` (handle) and, once approved, `chromeStoreUrl` in the `SITE` block at the top of `site/main.js`. Until `github` or `chromeStoreUrl` is set, the install button reads "Download coming soon" and the GitHub and X links stay hidden.
+- **Links:** `github` is set to `liquidx972-lang/liquidx` in the `SITE` block at the top of `site/main.js`, so the install button opens that repo's latest release. Set `x` (handle) and, once approved, `chromeStoreUrl` in the same block; the X link stays hidden until then.
 - **X handle for link previews:** once the X account exists, add the `twitter:site` tag noted in the `<head>` of `site/index.html`.
-- **Demo profile picture:** save it as `site/assets/avatar.png`. Until then the demo post shows a plain gradient circle.
 - **Token (optional):** set `token.ticker` and `token.address` in the same `SITE` block to show a contract-address box under the hero and a line in the footer. Leave it empty for no token.
 
 ## Preview locally

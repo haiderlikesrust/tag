@@ -124,8 +124,8 @@ h1 em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-
   box-shadow: var(--shadow-lg); font-size: 15px; line-height: 20px; text-align: left;
 }
 .post-head { display: flex; align-items: center; gap: 10px; }
-/* Demo profile picture: site/assets/avatar.png. The gradient shows through if that file is missing. */
-.avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; background: url("/assets/avatar.png") center / cover no-repeat, linear-gradient(140deg, #d6e2d9, var(--sage)); }
+/* Demo profile picture: site/assets/avatar.jpg. The gradient shows through if that file is missing. */
+.avatar { width: 40px; height: 40px; border-radius: 50%; flex: none; background: url("/assets/avatar.jpg") center / cover no-repeat, linear-gradient(140deg, #d6e2d9, var(--sage)); }
 .who b { font-weight: 600; }
 .who span { color: var(--faint); }
 .post-text { margin: 8px 0 0 50px; }

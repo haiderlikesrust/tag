@@ -7,7 +7,7 @@ const SITE = {
   chromeStoreUrl: '',
   // GitHub repo of the extension as "owner/repo". Until this or the store URL
   // is set, the install button reads "Download coming soon".
-  github: '',
+  github: 'liquidx972-lang/liquidx',
   // X handle, without the @.
   x: '',
   // Optional token box under the hero. Leave address empty for no token.
