@@ -11,7 +11,11 @@ const SITE = {
   // X handle, without the @.
   x: 'liquidxely',
   // Optional token box under the hero. Leave address empty for no token.
-  token: { ticker: '', address: '', chartUrl: '' },
+  token: {
+    ticker: 'LX',
+    address: '0x33AB84a00a97dCC2Af2F9a2C877d8bE17C9d4165',
+    chartUrl: 'https://dexscreener.com/elysium/0xddb870e46525c70dc0a2b15dcb45bcba097bc57d10e1d3d1d68a41fe0e05e991',
+  },
 };
 
 document.documentElement.classList.add('js');
